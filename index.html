@@ -276,8 +276,30 @@ ${codigo()}`;
 function copiar(){
   navigator.clipboard.writeText(texto()).then(()=>alert('Resultado copiado! Cole no WhatsApp ou e-mail e envie ao RH.'));
 }
-function enviarEmail(){
-  location.href=`mailto:${EMAIL_RH}?subject=${encodeURIComponent('Resultado DISC - '+ultimo.nome)}&body=${encodeURIComponent(texto())}`;
+
+async function enviarEmail() {
+  const response = await fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    body: JSON.stringify({
+      access_key: "2b79155d-eb0b-4914-ba46-b5d22bac9b56",
+      subject: "Resultado DISC - " + ultimo.nome,
+      from_name: "Pesquisa DISC Terra Brasilis",
+      message: texto()
+    })
+  });
+
+  const result = await response.json();
+
+  if (result.success) {
+    alert("✅ Resultado enviado com sucesso!");
+  } else {
+    alert("❌ Erro ao enviar o resultado.");
+    console.log(result);
+  }
 }
 </script>
 </body>
