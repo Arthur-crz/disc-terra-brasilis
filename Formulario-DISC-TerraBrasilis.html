@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapeamento DISC — Terra Brasilis</title>
+<style>
+  :root{
+    --verde:#17787a; --verde-claro:#e6f2f2; --terra:#e85d26; --areia:#f7f6f3;
+    --cinza:#4a4a4a; --borda:#dcd6cc;
+    --d:#c0392b; --i:#e67e22; --s:#27ae60; --c:#2980b9;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:'Segoe UI',Arial,sans-serif; background:var(--areia); color:var(--cinza); line-height:1.5;}
+  .wrap{max-width:860px; margin:0 auto; padding:24px 16px 80px;}
+  header{background:var(--verde); color:#fff; border-radius:12px; padding:28px 32px; margin-bottom:24px;}
+  header h1{font-size:1.6rem; letter-spacing:.5px;}
+  header p{opacity:.9; margin-top:6px; font-size:.95rem;}
+  .card{background:#fff; border:1px solid var(--borda); border-radius:12px; padding:24px; margin-bottom:20px;}
+  .card h2{color:var(--verde); font-size:1.1rem; margin-bottom:14px; border-bottom:2px solid var(--verde-claro); padding-bottom:8px;}
+  label{display:block; font-weight:600; margin:12px 0 4px; font-size:.92rem;}
+  input[type=text], select{width:100%; padding:10px 12px; border:1px solid var(--borda); border-radius:8px; font-size:1rem; background:#fff;}
+  .instr{background:var(--verde-claro); border-left:4px solid var(--verde); border-radius:8px; padding:14px 18px; margin-bottom:20px; font-size:.95rem;}
+  .instr b{color:var(--verde);}
+  .bloco{background:#fff; border:1px solid var(--borda); border-radius:12px; padding:18px 20px; margin-bottom:16px;}
+  .bloco.erro{border-color:var(--d); box-shadow:0 0 0 2px rgba(192,57,43,.15);}
+  .bloco h3{font-size:1rem; color:var(--terra); margin-bottom:4px;}
+  .bloco .num{font-size:.78rem; color:#999; text-transform:uppercase; letter-spacing:1px;}
+  .linha{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px dashed #eee; flex-wrap:wrap;}
+  .linha:last-child{border-bottom:none;}
+  .linha .txt{flex:1 1 260px; font-size:.95rem;}
+  .ranks{display:flex; gap:6px;}
+  .ranks button{width:40px; height:36px; border:1.5px solid var(--borda); background:#fff; border-radius:8px; font-size:1rem; font-weight:600; color:#888; cursor:pointer; transition:.15s;}
+  .ranks button:hover{border-color:var(--verde);}
+  .ranks button.sel{background:var(--verde); border-color:var(--verde); color:#fff;}
+  .btn{display:block; width:100%; padding:16px; background:var(--verde); color:#fff; border:none; border-radius:10px; font-size:1.1rem; font-weight:700; cursor:pointer; margin-top:8px;}
+  .btn:hover{filter:brightness(1.1);}
+  .btn.sec{background:var(--terra); margin-top:10px;}
+  #erros{color:var(--d); font-weight:600; margin:12px 0; display:none;}
+  /* resultado */
+  #resultado{display:none;}
+  .perfilbox{text-align:center; padding:10px 0 20px;}
+  .perfilbox .tag{display:inline-block; padding:10px 26px; border-radius:30px; color:#fff; font-size:1.3rem; font-weight:700; margin-top:8px;}
+  .barras{margin:18px 0;}
+  .barra{display:flex; align-items:center; gap:10px; margin:10px 0;}
+  .barra .lbl{width:150px; font-size:.88rem; font-weight:600; text-align:right;}
+  .barra .trilho{flex:1; background:#f0ece4; border-radius:20px; height:26px; overflow:hidden;}
+  .barra .fill{height:100%; border-radius:20px; color:#fff; font-size:.8rem; font-weight:700; display:flex; align-items:center; justify-content:flex-end; padding-right:10px; min-width:36px; transition:width .8s;}
+  .desc{background:var(--verde-claro); border-radius:10px; padding:16px 20px; font-size:.95rem; margin-top:10px;}
+  footer{text-align:center; font-size:.8rem; color:#aaa; margin-top:30px;}
+  @media print{ .btn, .ranks button:not(.sel){display:none;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <svg viewBox="0 0 560 110" style="width:280px;max-width:70%;display:block;margin-bottom:14px" xmlns="http://www.w3.org/2000/svg" aria-label="Terra Brasilis Urbanismo">
+    <g fill="none" stroke="#e85d26" stroke-width="11">
+      <circle cx="472" cy="45" r="28"/>
+      <rect x="486" y="8" width="62" height="62" rx="16" transform="rotate(8 517 39)"/>
+    </g>
+    <text x="0" y="72" font-family="Segoe UI, Arial, sans-serif" font-size="58" font-weight="800" fill="#ffffff">terra brasilis</text>
+    <text x="2" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="14" fill="#ffffff">URBANISMO</text>
+  </svg>
+  <h1>MAPEAMENTO DE PERFIL DISC</h1>
+  <p>Programa de Desenvolvimento de Talentos (PDT)</p>
+</header>
+
+<div class="instr">
+  <b>Como responder:</b> em cada bloco há 4 alternativas. Dê uma nota de <b>1 a 4</b> para cada uma, onde
+  <b>4 = me identifico totalmente</b> e <b>1 = não me identifico</b>.
+  As notas podem se repetir entre as alternativas. Responda individualmente, sem interrupções,
+  pensando em como você é na maior parte do tempo (não em como gostaria de ser).
+  Não existe resposta certa ou errada.
+</div>
+
+<div class="card">
+  <h2>Identificação</h2>
+  <label for="nome">Nome completo *</label>
+  <input type="text" id="nome" placeholder="Seu nome completo">
+  <label for="setor">Setor na Terra Brasilis *</label>
+  <select id="setor">
+    <option value="">Selecione...</option>
+  </select>
+  <input type="text" id="setorOutro" placeholder="Qual setor?" style="display:none; margin-top:8px;">
+  <label>Você atua como: *</label>
+  <select id="papel">
+    <option value="">Selecione...</option>
+    <option>Líder (lidera pessoas/equipe)</option>
+    <option>Liderado (não lidera pessoas)</option>
+  </select>
+  <label for="cargo">Cargo/Função (opcional)</label>
+  <input type="text" id="cargo" placeholder="Ex.: Analista Comercial">
+</div>
+
+<div id="blocos"></div>
+
+<div id="erros"></div>
+<button class="btn" onclick="calcular()">VER MEU RESULTADO</button>
+
+<div id="resultado" class="card">
+  <h2>Seu Resultado DISC</h2>
+  <div class="perfilbox">
+    <div>Perfil predominante:</div>
+    <div class="tag" id="tagPerfil"></div>
+    <div id="secundario" style="margin-top:8px; font-size:.9rem; color:#777;"></div>
+  </div>
+  <div class="barras" id="barras"></div>
+  <div class="desc" id="descPerfil"></div>
+  <button class="btn" onclick="copiar()">📋 COPIAR RESULTADO PARA ENVIAR AO RH</button>
+  <button class="btn sec" onclick="enviarEmail()">✉️ ENVIAR RESULTADO POR E-MAIL</button>
+  <p style="font-size:.8rem; color:#999; margin-top:10px; text-align:center;">
+    O resultado copiado inclui um código <b>TB-DISC</b> — é ele que o RH cola no Mapa DISC do Time para incluir sua resposta.</p>
+</div>
+
+<footer>Baseado na metodologia DISC (William Moulton Marston) • Terra Brasilis Urbanismo</footer>
+</div>
+
+<script>
+// ==== CONFIGURAÇÃO (edite aqui se necessário) ====
+const SETORES = ["Comercial","Financeiro","Engenharia/Obras","Administrativo","RH / Gente e Gestão","Marketing","Jurídico","Urbanismo/Projetos","Diretoria","Outro"];
+const EMAIL_RH = "priscila.oliveira@terrabrasilis.com.br";
+
+// Blocos extraídos da planilha "TESTE DISC - PA" (aba Auto).
+// A ordem das alternativas em cada bloco corresponde a: D, I, S, C.
+const BLOCOS = [
+ ["Tende a agir de forma...", ["Assertiva","Persuasiva","Paciente","Contemplativa"]],
+ ["Confortável com...", ["Ser decisivo","Amizade social","Ser parte de um time","Planejamento e ordem"]],
+ ["Desejo de...", ["Variedade","Menos estrutura","Harmonia","Lógica"]],
+ ["Sob estresse pode se tornar...", ["Ditatorial","Sarcástico","Submisso","Arredio"]],
+ ["Quando em conflito, esse estilo...", ["Demanda ação","Ataca","Reclama","Evita"]],
+ ["Força aparente...", ["Solucionador de problemas","Encorajador","Apoiador (supporter)","Organizador"]],
+ ["Com erros...", ["Informa o erro diretamente","Chama a pessoa e explica o erro","Fica calado e aceita o erro","Se incomoda e questiona"]],
+ ["Sob estresse pode se tornar...", ["Crítico","Superficial","Indeciso","Cabeça dura"]],
+ ["Necessita de...", ["Controle","Aprovação","Rotina","Padrão"]],
+ ["Limitação desse perfil...", ["Direto","Desorganizado","Indireto","Detalhista"]],
+ ["Possui medo de...", ["Perder","Rejeição","Mudanças bruscas","Estar errado"]],
+ ["Mensura desempenho com...", ["Resultados","Reconhecimento","Compatibilidade","Precisão"]],
+ ["Abordagem primária...", ["Independente","Interativo","Estável","Corretivo"]],
+ ["Outra limitação desse perfil...", ["Intenso","Não tradicional","Indeciso","Impessoal"]],
+ ["Ponto cego...", ["Ser responsabilizado","Realizar compromissos","Necessidade de mudança","Tomada de decisão"]],
+ ["Mensura desempenho com...", ["Histórico","Elogios","Contribuição","Qualidade dos resultados"]],
+ ["Com atrasos...", ["Se irrita e confronta","Nem liga, está distraído","Sabe do atraso, mas aceita","Reclama e analisa a situação"]],
+ ["Em situações extremas...", ["Se preocupa demais com metas","Fala sem pensar","Procrastina ao invés de fazer","Analisa demais"]],
+ ["Precisa melhorar...", ["Empatia e paciência","Controle emocional","Ser assertivo sob pressão","Se preocupar menos sobre tudo"]],
+ ["Em uma discussão...", ["Busca ter a razão","Busca diminuir o conflito","Busca concordância","Busca comprovar sua opinião"]]
+];
+
+const FATORES = [
+ {k:"D", nome:"Dominância", apelido:"Executor",   cor:"var(--d)",
+  desc:"<b>Dominante = Executor:</b> audacioso, enérgico, gosta de desafios e de dominar a situação. Necessita de domínio e liberdade de ação. Não gosta de subjetividade e ineficiência. Ponto de atenção: desenvolver empatia e paciência."},
+ {k:"I", nome:"Influência", apelido:"Comunicador", cor:"var(--i)",
+  desc:"<b>Influente = Comunicador:</b> persuasivo, comunicativo, sonhador. Necessita de atenção e reconhecimento; é estimulado por novidades. Não gosta de rotina e detalhes. Ponto de atenção: foco e controle emocional."},
+ {k:"S", nome:"Estabilidade", apelido:"Planejador", cor:"var(--s)",
+  desc:"<b>eStável = Planejador:</b> paciente, constante, bom ouvinte, valoriza harmonia. Necessita de estabilidade e segurança. Não gosta de mudanças frequentes. Ponto de atenção: assertividade sob pressão."},
+ {k:"C", nome:"Conformidade", apelido:"Analista",  cor:"var(--c)",
+  desc:"<b>Cauteloso = Analista:</b> preciso, atento aos detalhes, conservador. Necessita de qualidade e garantias. Não gosta de imprevistos e riscos. Ponto de atenção: preocupar-se menos e decidir mais rápido."}
+];
+
+// ==== montagem ====
+const setorSel = document.getElementById('setor');
+SETORES.forEach(s=>{ const o=document.createElement('option'); o.textContent=s; setorSel.appendChild(o); });
+setorSel.onchange = ()=>{ document.getElementById('setorOutro').style.display = setorSel.value==='Outro'?'block':'none'; };
+
+const respostas = BLOCOS.map(()=>[0,0,0,0]); // rank escolhido por linha
+const cont = document.getElementById('blocos');
+BLOCOS.forEach((b,bi)=>{
+  const div=document.createElement('div'); div.className='bloco'; div.id='b'+bi;
+  div.innerHTML = `<div class="num">Bloco ${bi+1} de ${BLOCOS.length}</div><h3>${b[0]}</h3>`;
+  b[1].forEach((alt,li)=>{
+    const linha=document.createElement('div'); linha.className='linha';
+    linha.innerHTML=`<div class="txt">${alt}</div>`;
+    const rk=document.createElement('div'); rk.className='ranks';
+    [1,2,3,4].forEach(n=>{
+      const btn=document.createElement('button'); btn.type='button'; btn.textContent=n;
+      btn.onclick=()=>escolher(bi,li,n);
+      btn.dataset.b=bi; btn.dataset.l=li; btn.dataset.n=n;
+      rk.appendChild(btn);
+    });
+    linha.appendChild(rk); div.appendChild(linha);
+  });
+  cont.appendChild(div);
+});
+
+function escolher(bi, li, n){
+  // cada alternativa recebe sua própria nota; notas podem se repetir
+  respostas[bi][li] = (respostas[bi][li]===n) ? 0 : n;
+  // repinta o bloco
+  document.querySelectorAll(`#b${bi} .ranks button`).forEach(btn=>{
+    const l=+btn.dataset.l, num=+btn.dataset.n;
+    btn.classList.toggle('sel', respostas[bi][l]===num);
+  });
+  document.getElementById('b'+bi).classList.remove('erro');
+}
+
+let ultimo=null;
+function calcular(){
+  const erros=[];
+  const nome=document.getElementById('nome').value.trim();
+  let setor=document.getElementById('setor').value;
+  if(setor==='Outro') setor=document.getElementById('setorOutro').value.trim()||'Outro';
+  const papel=document.getElementById('papel').value;
+  if(!nome) erros.push('Preencha seu nome.');
+  if(!setor) erros.push('Selecione seu setor.');
+  if(!papel) erros.push('Informe se você é líder ou liderado.');
+  respostas.forEach((r,bi)=>{
+    if(r.some(v=>v===0)){
+      erros.push(`Bloco ${bi+1}: dê uma nota de 1 a 4 para cada alternativa.`);
+      document.getElementById('b'+bi).classList.add('erro');
+    }
+  });
+  const eDiv=document.getElementById('erros');
+  if(erros.length){
+    eDiv.style.display='block';
+    eDiv.innerHTML='⚠️ '+erros.slice(0,5).join('<br>⚠️ ')+(erros.length>5?`<br>… e mais ${erros.length-5} pendência(s).`:'');
+    const primeiro=document.querySelector('.bloco.erro'); if(primeiro) primeiro.scrollIntoView({behavior:'smooth'});
+    return;
+  }
+  eDiv.style.display='none';
+
+  const soma=[0,0,0,0];
+  respostas.forEach(r=>r.forEach((v,i)=>soma[i]+=v));
+  const max=Math.max(...soma), min=20*1, teto=20*4;
+  const ordem=[...soma.keys()].sort((a,b)=>soma[b]-soma[a]);
+  const prim=FATORES[ordem[0]], seg=FATORES[ordem[1]];
+
+  const tag=document.getElementById('tagPerfil');
+  tag.textContent=`${prim.nome} = ${prim.apelido}`;
+  tag.style.background=prim.cor;
+  document.getElementById('secundario').textContent=`Perfil secundário: ${seg.nome} = ${seg.apelido}`;
+  document.getElementById('descPerfil').innerHTML=prim.desc+
+    '<br><br><i>Todos nós somos a mistura dos 4 perfis — este resultado indica sua tendência predominante e não deve ser a única base para decisões.</i>';
+
+  const barras=document.getElementById('barras'); barras.innerHTML='';
+  FATORES.forEach((f,i)=>{
+    const pct=Math.round((soma[i]-min)/(teto-min)*100);
+    barras.insertAdjacentHTML('beforeend',
+      `<div class="barra"><div class="lbl">${f.nome} (${f.k})</div>
+       <div class="trilho"><div class="fill" style="width:${Math.max(pct,8)}%; background:${f.cor}">${soma[i]}</div></div></div>`);
+  });
+
+  ultimo={nome, setor, papel, cargo:document.getElementById('cargo').value.trim(),
+          D:soma[0], I:soma[1], S:soma[2], C:soma[3],
+          perfil:`${prim.nome} = ${prim.apelido}`, secundario:`${seg.nome} = ${seg.apelido}`};
+  const res=document.getElementById('resultado');
+  res.style.display='block'; res.scrollIntoView({behavior:'smooth'});
+}
+
+function codigo(){
+  const u=ultimo;
+  const j=JSON.stringify({v:1,o:'form',n:u.nome,s:u.setor,p:u.papel,c:u.cargo,D:u.D,I:u.I,S:u.S,C:u.C,dt:new Date().toISOString().slice(0,10)});
+  return 'TB-DISC:'+btoa(unescape(encodeURIComponent(j)));
+}
+function texto(){
+  const u=ultimo;
+  return `RESULTADO DISC - TERRA BRASILIS
+Nome: ${u.nome}
+Setor: ${u.setor}
+Atuação: ${u.papel}${u.cargo?`
+Cargo: ${u.cargo}`:''}
+Data: ${new Date().toLocaleDateString('pt-BR')}
+
+Pontuação:
+D (Dominância): ${u.D}
+I (Influência): ${u.I}
+S (Estabilidade): ${u.S}
+C (Conformidade): ${u.C}
+
+Perfil predominante: ${u.perfil}
+Perfil secundário: ${u.secundario}
+
+CÓDIGO PARA O RELATÓRIO DO TIME (não altere esta linha):
+${codigo()}`;
+}
+function copiar(){
+  navigator.clipboard.writeText(texto()).then(()=>alert('Resultado copiado! Cole no WhatsApp ou e-mail e envie ao RH.'));
+}
+function enviarEmail(){
+  location.href=`mailto:${EMAIL_RH}?subject=${encodeURIComponent('Resultado DISC - '+ultimo.nome)}&body=${encodeURIComponent(texto())}`;
+}
+</script>
+</body>
+</html>
